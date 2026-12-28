@@ -1,0 +1,25 @@
+[package]
+name = "throw-signaling"
+version = "0.1.0"
+edition = "2021"
+description = "Throw signaling server: room/password handling and WebRTC signaling relay. Never sees file bytes."
+license = "UNLICENSED"
+
+[dependencies]
+axum = { version = "0.7", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+argon2 = "0.5"
+rand = "0.8"
+hmac = "0.12"
+sha1 = "0.10"
+base64 = "0.22"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
