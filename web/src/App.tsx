@@ -1,22 +1,10 @@
-import { useEffect, useState } from "react";
+import { SendPage } from "./pages/SendPage";
+import { ReceivePage } from "./pages/ReceivePage";
 
-type Health = { status: string };
+// Minimal router: /r/<room_id> is the receiver page; everything else is the sender page.
+const ROOM_PATH = /^\/r\/([0-9a-f]{32})\/?$/;
 
 export function App() {
-  const [health, setHealth] = useState<string>("checking…");
-
-  useEffect(() => {
-    fetch("/api/health")
-      .then((r) => r.json() as Promise<Health>)
-      .then((h) => setHealth(h.status))
-      .catch(() => setHealth("signaling server unreachable"));
-  }, []);
-
-  return (
-    <main className="container">
-      <h1>Throw</h1>
-      <p>Send a large file directly to someone — no upload, no account, nothing stored on our servers.</p>
-      <p className="muted">Server status: {health}</p>
-    </main>
-  );
+  const match = ROOM_PATH.exec(window.location.pathname);
+  return match ? <ReceivePage roomId={match[1]} /> : <SendPage />;
 }

@@ -160,9 +160,10 @@ async fn join(
             send(&me.tx, json!({"type":"error","code":code}));
             None
         }
-        Some(Ok(receivers)) => {
+        Some(Ok((receivers, sender_id))) => {
             send(&me.tx, json!({
-                "type":"joined","peer_id":me.id,"role": role,"room_id":room_id,"receivers":receivers
+                "type":"joined","peer_id":me.id,"role": role,"room_id":room_id,
+                "receivers":receivers,"sender_id":sender_id
             }));
             // Tell the other side about the newcomer.
             let _ = state.with_room(room_id, |room| {

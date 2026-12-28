@@ -38,6 +38,6 @@ docker compose up          # web + signaling + coturn
 
 ## Code status (first slice)
 
-- `web/` — React + TypeScript + Vite app. Builds cleanly (`npm run build`). Only the health check is wired so far; the send/receive UI and WebRTC transfer are next.
+- `web/` — React + TypeScript + Vite app. Builds cleanly (`npm run build`). Includes the sender page (drop files/folders, link + 6-digit password + QR, per-receiver progress), the receiver page (password, folder picker via File System Access API, memory fallback), and the WebRTC DataChannel transfer (64 KiB chunks, backpressure by send buffer and by receiver write-acks). **Not yet tested end-to-end**: needs the signaling server running. **Not yet implemented**: pause/resume after disconnect (offset resume from PROTOCOL.md §6) and the sender-side cancel button.
 - `server/` — Rust signaling server (axum). Implements `/api/health`, `POST /api/rooms`, `GET /api/rooms/{id}`, `GET /api/ice-servers` (TURN REST credentials), and `/ws` join + SDP/ICE relay with argon2 password checks, the 10-attempt lockout, the 5-receiver cap, and TTL sweeping. **Not yet compiled or tested**: the sandbox used to write it cannot reach `static.rust-lang.org` or crates.io. Run `cargo build` in `server/` as the first check, and commit the generated `Cargo.lock`.
 - `deploy/turnserver.conf` + `docker-compose.yml` — coturn, signaling, and web wiring. Set `TURN_SECRET` and `PUBLIC_BASE_URL` before running `docker compose up --build`.

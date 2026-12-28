@@ -1,4 +1,48 @@
-:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --danger: #dc2626;
+  --ok: #16a34a;
+  --muted: #6b7280;
+  --card: rgba(127, 127, 127, 0.08);
+  --border: rgba(127, 127, 127, 0.3);
+}
 body { margin: 0; }
-.container { max-width: 640px; margin: 4rem auto; padding: 0 1rem; }
-.muted { opacity: 0.6; }
+.container { max-width: 680px; margin: 3rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 0.25rem; }
+h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.error { color: var(--danger); }
+.ok { color: var(--ok); }
+.row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.row.spread { justify-content: space-between; }
+.row.center { justify-content: center; }
+.grow { flex: 1; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+.label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
+input[readonly] { font-family: ui-monospace, monospace; }
+input, button, .button { font: inherit; padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); }
+input { background: transparent; color: inherit; }
+button, .button { background: transparent; color: inherit; cursor: pointer; display: inline-block; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: var(--accent); color: white; border-color: transparent; width: 100%; margin-top: 0.75rem; }
+button.danger { border-color: var(--danger); color: var(--danger); margin-top: 1rem; }
+button.linkish { border: none; padding: 0; color: var(--accent); }
+.password { font-family: ui-monospace, monospace; font-size: 2.2rem; letter-spacing: 0.25em; font-weight: 600; }
+.password-input { font-family: ui-monospace, monospace; font-size: 1.8rem; letter-spacing: 0.3em; text-align: center; width: 100%; box-sizing: border-box; }
+.qr { width: 160px; height: 160px; border-radius: 8px; background: white; }
+.drop { border: 2px dashed var(--border); border-radius: 14px; padding: 2rem 1rem; text-align: center; transition: border-color 0.15s, background 0.15s; }
+.drop.over { border-color: var(--accent); background: rgba(37, 99, 235, 0.08); }
+.drop input[type="file"] { display: none; }
+.files { list-style: none; padding: 0; margin: 0.5rem 0 0; max-height: 240px; overflow: auto; font-size: 0.9rem; }
+.files li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.2rem 0; border-bottom: 1px solid var(--border); }
+.files li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin: 0.5rem 0 0.25rem; }
+.bar > div { height: 100%; background: var(--accent); transition: width 0.4s; }
+.peer { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.peer:last-of-type { border-bottom: none; }
+.state { font-size: 0.85rem; }
+.state-sent { color: var(--ok); }
+.state-failed, .state-cancelled { color: var(--danger); }
